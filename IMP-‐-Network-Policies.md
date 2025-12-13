@@ -11,8 +11,6 @@ front pods have label: app=front
 db pods have label: app=db
 All are in namespace charmin-mumbai.
 
-+++++++
-
 apiVersion: v1
 kind: Pod
 metadata:
@@ -20,7 +18,7 @@ metadata:
   namespace: charmin-mumbai
   labels:
     app: newpod
-
+---
 apiVersion: v1
 kind: Pod
 metadata:
@@ -28,7 +26,7 @@ metadata:
   namespace: charmin-mumbai
   labels:
     app: front
-
+---
 apiVersion: v1
 kind: Pod
 metadata:
@@ -37,8 +35,6 @@ metadata:
   labels:
     app: db
 
-
-+++++++++++++++++++
 
 ### Labels are required because NetworkPolicy uses label selectors, not pod names.
 

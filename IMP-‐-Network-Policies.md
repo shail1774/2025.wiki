@@ -11,8 +11,7 @@ front pods have label: app=front
 db pods have label: app=db
 All are in namespace charmin-mumbai.
 
-
-***
++++++++
 
 apiVersion: v1
 kind: Pod
@@ -39,7 +38,7 @@ metadata:
     app: db
 
 
-***
++++++++++++++++++++
 
 ### Labels are required because NetworkPolicy uses label selectors, not pod names.
 
@@ -50,7 +49,7 @@ Ingress from pods labeled front or db in the same namespace.
 Egress to pods labeled front or db in the same namespace.
 
 
-***
++++++++++++++
 
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -81,7 +80,7 @@ spec:
             matchLabels:
               app: db
 
-***
+++++++++++++++
 
 kubectl -n charmin-mumbai get networkpolicy
 kubectl -n charmin-mumbai describe networkpolicy newpod-front-db-only
@@ -93,7 +92,7 @@ kubectl exec -n charmin-mumbai newpod -- curl db:5432
 kubectl exec -n charmin-mumbai newpod -- curl other-pod:80  # should fail
 
 
-## Update label on running pod
+Update label on running pod
 
 # In namespace charmin-mumbai, set/overwrite app=newpod on pod newpod
 kubectl -n charmin-mumbai label pod newpod app=newpod --overwrite

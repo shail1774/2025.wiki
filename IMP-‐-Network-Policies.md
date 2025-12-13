@@ -20,7 +20,7 @@ metadata:
   namespace: charmin-mumbai
   labels:
     app: newpod
----
+
 apiVersion: v1
 kind: Pod
 metadata:
@@ -28,7 +28,7 @@ metadata:
   namespace: charmin-mumbai
   labels:
     app: front
----
+
 apiVersion: v1
 kind: Pod
 metadata:
